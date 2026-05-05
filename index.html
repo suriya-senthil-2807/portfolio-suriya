@@ -1,0 +1,604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Suriya — Web Developer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar" id="navbar">
+    <div class="nav-inner">
+      <a href="#hero" class="nav-logo">Suriya.</a>
+      <ul class="nav-links">
+        <li><a href="#hero" class="nav-link active">Home</a></li>
+        <li><a href="#about" class="nav-link">About</a></li>
+        <li><a href="#services" class="nav-link">Services</a></li>
+        <li><a href="#results"  class="nav-link">Results</a></li>
+        <li><a href="#projects" class="nav-link">Projects</a></li>
+        <li><a href="#contact" class="nav-link">Contact</a></li>
+      </ul>
+      <a href="#contact" class="nav-cta">Let's Talk</a>
+      <button class="nav-hamburger" id="navHamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- Mobile menu -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#hero"     class="mobile-link">Home</a></li>
+      <li><a href="#about"    class="mobile-link">About</a></li>
+      <li><a href="#services" class="mobile-link">Services</a></li>
+      <li><a href="#results"  class="mobile-link">Results</a></li>
+      <li><a href="#projects" class="mobile-link">Projects</a></li>
+      <li><a href="#contact"  class="mobile-link">Contact</a></li>
+    </ul>
+    <a href="#contact" class="btn-primary mobile-cta">Let's Talk</a>
+  </div>
+
+  <!-- ═══════════════════════════ HERO ═══════════════════════════ -->
+  <section class="hero" id="hero">
+    <!-- Background glows -->
+    <div class="glow glow-1"></div>
+    <div class="glow glow-2"></div>
+    <div class="dot-grid"></div>
+
+    <div class="hero-inner">
+      <!-- Left -->
+      <div class="hero-left">
+        <a href="#contact" class="badge badge-available hero-anim" style="--i:0">
+          <span class="badge-dot"></span>
+          AVAILABLE FOR WORK
+        </a>
+
+        <h1 class="hero-heading hero-anim" style="--i:1">
+          <span class="hero-sub">Hi, I'm</span>
+          <span class="hero-name">Suriya</span>
+        </h1>
+
+        <div class="hero-role hero-anim" style="--i:2">
+          <span class="role-text" id="typewriter"></span><span class="cursor-blink">|</span>
+        </div>
+
+        <p class="hero-tagline hero-anim" style="--i:3">
+          I build full-stack web apps &amp; stunning websites —<br />from UI to cloud deployment.
+        </p>
+
+        <div class="hero-btns hero-anim" style="--i:4">
+          <a href="#projects" class="btn-primary">View My Work</a>
+          <a href="#contact" class="btn-ghost">Let's Talk <span class="arrow">→</span></a>
+        </div>
+
+        <div class="social-proof hero-anim" style="--i:5">
+          <span class="proof-star">✦</span>
+          Chengalpattu Business Connect &nbsp;·&nbsp; Umamageshwari Agency
+        </div>
+      </div>
+
+      <!-- Right -->
+      <div class="hero-right">
+        <div class="hero-visual">
+          <div class="visual-glow"></div>
+
+          <!-- Browser mockup -->
+          <div class="browser-card floating magnetic">
+            <div class="browser-bar">
+              <div class="browser-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="browser-url">your-vision-to-life.com</div>
+            </div>
+            <div class="browser-body">
+              <div class="mock-nav"></div>
+              <div class="mock-hero-block">
+                <div class="mock-title"></div>
+                <div class="mock-sub"></div>
+                <div class="mock-btn"></div>
+              </div>
+              <div class="mock-cards">
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+                <div class="mock-card"></div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Floating skill badges -->
+          <div class="skill-badge badge-1 floating-slow">React</div>
+          <div class="skill-badge badge-2 floating-slow">Tailwind CSS</div>
+          <div class="skill-badge badge-3 floating-slow">Next.js</div>
+          <div class="skill-badge badge-4 floating-slow">UI / UX</div>
+          <div class="skill-badge badge-5 floating-slow">Node.js</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scroll indicator -->
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-arrow">
+        <div class="scroll-line"></div>
+        <div class="scroll-chevron">↓</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Social proof strip -->
+  <div class="proof-strip">
+    <div class="proof-inner">
+      <span class="proof-label">Built &amp; Shipped</span>
+      <div class="proof-divider"></div>
+      <a href="#projects" class="proof-item proof-link">✦ Chengalpattu Business Connect</a>
+      <div class="proof-divider"></div>
+      <a href="#projects" class="proof-item proof-link">✦ AWS · Cloudflare · PostgreSQL</a>
+      <div class="proof-divider"></div>
+      <a href="#projects" class="proof-item proof-link">✦ WhatsApp &amp; Email Integrations</a>
+      <div class="proof-divider"></div>
+      <a href="#projects" class="proof-item proof-link">✦ Umamageshwari Agency</a>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════ ABOUT ═══════════════════════════ -->
+  <section class="about section" id="about">
+    <div class="glow glow-3"></div>
+    <div class="container">
+
+      <!-- Top label + heading -->
+      <div class="about-header">
+        <div class="section-label reveal">About Me</div>
+        <h2 class="section-heading reveal">CS Graduate Turning<br /><em>Ideas into Products</em></h2>
+        <div class="solo-creator-tag reveal">
+          <span class="sct-dot"></span>
+          Independent Creator &nbsp;·&nbsp; Solo-Built
+          <span class="sct-line"></span>
+        </div>
+      </div>
+
+      <!-- Photo + Panels row -->
+      <div class="about-grid">
+
+        <!-- Photo -->
+        <div class="about-photo-col reveal-left">
+          <div class="about-photo-wrap">
+            <img src="IMG_3820.JPG.jpeg" alt="Suriya" class="about-photo" />
+
+            <!-- Overlay at bottom -->
+            <div class="photo-overlay">
+              <p class="overlay-quote">"Turning knowledge and AI into things people actually use."</p>
+              <div class="overlay-meta">
+                <span class="overlay-name">Suriya</span>
+                <span class="overlay-role">B.Tech CSE · VIT Chennai · 2025</span>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- Skill panels — fill the right -->
+        <div class="about-panels">
+          <div class="skill-card reveal-scale">
+            <div class="skill-icon">⚡</div>
+            <div class="skill-name">Fast Delivery</div>
+            <div class="skill-desc">Ship quickly without cutting corners on quality</div>
+          </div>
+          <div class="skill-card reveal-scale">
+            <div class="skill-icon">🗄️</div>
+            <div class="skill-name">Backend & DB</div>
+            <div class="skill-desc">Node.js APIs, PostgreSQL, secure server architecture</div>
+          </div>
+          <div class="skill-card reveal-scale">
+            <div class="skill-icon">☁️</div>
+            <div class="skill-name">Cloud Deploy</div>
+            <div class="skill-desc">AWS EC2, Cloudflare, PM2 — live & production-ready</div>
+          </div>
+          <div class="skill-card reveal-scale">
+            <div class="skill-icon">🎨</div>
+            <div class="skill-name">UI Design</div>
+            <div class="skill-desc">Pixel-perfect, mobile-first, interactive interfaces</div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Bio + Tech row below -->
+      <div class="about-footer">
+        <div class="about-bio reveal">
+          <p class="about-text">
+            I'm Suriya — 22, and a fresh B.Tech Computer Science graduate from
+            <strong>Vellore Institute of Technology, Chennai</strong>. I discovered web
+            development during college and built my way from tutorials to shipping real,
+            production-grade applications — combining a solid CS foundation in databases,
+            UI/UX, frontend, backend, and cloud with modern AI tools to turn your vision
+            into something that works beautifully.
+          </p>
+          <p class="about-text">
+            When I'm not writing code, I'm quietly obsessed with motion — After Effects
+            has been a creative outlet since college, from editing for college clubs to
+            running my own pages. It keeps my eye sharp for detail and design.
+          </p>
+          <a href="#contact" class="btn-primary">Work With Me</a>
+        </div>
+        <div class="about-tech reveal-right">
+          <div class="tech-label">Tech Stack</div>
+          <div class="tech-pills">
+            <span class="tech-pill">HTML / CSS / JS</span>
+            <span class="tech-pill">Node.js</span>
+            <span class="tech-pill">Express.js</span>
+            <span class="tech-pill">PostgreSQL</span>
+            <span class="tech-pill">AWS EC2</span>
+            <span class="tech-pill">Cloudflare</span>
+            <span class="tech-pill">Cloudinary</span>
+            <span class="tech-pill">WhatsApp API</span>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ SERVICES ═══════════════════════════ -->
+  <section class="services section" id="services">
+    <div class="container">
+      <div class="section-label reveal">Services</div>
+      <h2 class="section-heading centered reveal">What I<br /><em>Build for You</em></h2>
+      <p class="section-sub reveal">Pricing is tailored to your project — number of pages and features. Book a call and we'll figure it out together.</p>
+
+      <div class="services-offer-grid">
+
+        <!-- Landing Page -->
+        <div class="service-offer-card reveal-scale">
+          <div class="soc-icon">🖥️</div>
+          <div class="soc-title">Landing Page</div>
+          <p class="soc-desc">A sharp, conversion-focused single page for your business — hero, services, contact, and everything your customers need to say yes.</p>
+          <ul class="soc-features">
+            <li><span class="pf-check">✓</span> Fully responsive design</li>
+            <li><span class="pf-check">✓</span> Contact / enquiry form</li>
+            <li><span class="pf-check">✓</span> Super fast deployment</li>
+            <li><span class="pf-check">✓</span> Hosting &amp; handling included</li>
+          </ul>
+          <div class="soc-price-note">Pricing based on pages &amp; features</div>
+          <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-ghost soc-btn">Book a Call ↗</a>
+          <p class="soc-response-note">⚡ I'll reach out within 12–16 hours</p>
+        </div>
+
+        <!-- Custom Website (featured) -->
+        <div class="service-offer-card soc-featured reveal-scale" style="--delay:0.12s">
+          <div class="soc-badge">Most Requested</div>
+          <div class="soc-icon">⚡</div>
+          <div class="soc-title">Custom Website</div>
+          <p class="soc-desc">Multi-page website built exactly around your brand — with backend, database, user auth, API integrations, or whatever your project needs.</p>
+          <ul class="soc-features">
+            <li><span class="pf-check">✓</span> As many pages as you need</li>
+            <li><span class="pf-check">✓</span> Backend &amp; database support</li>
+            <li><span class="pf-check">✓</span> API &amp; third-party integrations</li>
+            <li><span class="pf-check">✓</span> Full maintenance &amp; handling</li>
+          </ul>
+          <div class="soc-price-note">Pricing based on pages &amp; features</div>
+          <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-primary soc-btn">Book a Call ↗</a>
+          <p class="soc-response-note soc-response-note--light">⚡ I'll reach out within 12–16 hours</p>
+        </div>
+
+      </div>
+
+      <div class="pricing-note reveal">
+        <span class="pnote-icon">📞</span>
+        Not sure what you need? <strong>Book a free call</strong> — I'll help you figure out the right fit.
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ RESULTS ════════════════════════════ -->
+  <section class="results section" id="results">
+    <div class="container">
+      <div class="section-label reveal">What You Get</div>
+      <h2 class="section-heading centered reveal">Every Project,<br /><em>Every Promise.</em></h2>
+      <p class="section-sub reveal">Every website I ship comes loaded with these — by default, no extra charge.</p>
+
+      <!-- Highlights strip -->
+      <div class="results-metrics reveal">
+        <div class="result-metric">
+          <div class="rm-icon">⚡</div>
+          <div class="rm-label">Faster Delivery</div>
+          <div class="rm-sub">From kickoff to live — fast</div>
+        </div>
+        <div class="rm-divider"></div>
+        <div class="result-metric">
+          <div class="rm-icon">🛠️</div>
+          <div class="rm-label">Fully Handled</div>
+          <div class="rm-sub">Design · Build · Deploy</div>
+        </div>
+        <div class="rm-divider"></div>
+        <div class="result-metric">
+          <div class="rm-icon">💬</div>
+          <div class="rm-label">Quick Response</div>
+          <div class="rm-sub">Always ready to help</div>
+        </div>
+      </div>
+
+      <!-- Outcome cards -->
+      <div class="results-grid">
+
+        <div class="result-card reveal-scale">
+          <div class="rc-top">
+            <span class="rc-icon">⚡</span>
+            <span class="rc-tag">Speed</span>
+          </div>
+          <div class="rc-title">Faster Delivery</div>
+          <p class="rc-desc">Your site ships fast — no long waiting. From kickoff to live without the usual delays.</p>
+          <div class="rc-checklist">
+            <div class="rc-check">✓ Quick turnaround</div>
+            <div class="rc-check">✓ No unnecessary delays</div>
+            <div class="rc-check">✓ Updates delivered fast</div>
+            <div class="rc-check">✓ Same-day fixes</div>
+          </div>
+        </div>
+
+        <div class="result-card reveal-scale" style="--delay:0.08s">
+          <div class="rc-top">
+            <span class="rc-icon">🛠️</span>
+            <span class="rc-tag">Full Service</span>
+          </div>
+          <div class="rc-title">End-to-End Handled</div>
+          <p class="rc-desc">Design, development, deployment, and hosting — all taken care of. You focus on your business.</p>
+          <div class="rc-checklist">
+            <div class="rc-check">✓ UI Design</div>
+            <div class="rc-check">✓ Development</div>
+            <div class="rc-check">✓ Deployment</div>
+            <div class="rc-check">✓ Hosting</div>
+          </div>
+        </div>
+
+        <div class="result-card reveal-scale" style="--delay:0.16s">
+          <div class="rc-top">
+            <span class="rc-icon">🔍</span>
+            <span class="rc-tag">Visibility</span>
+          </div>
+          <div class="rc-title">SEO Ready</div>
+          <p class="rc-desc">Clean semantic HTML, fast load times, and proper meta structure so Google can find your site.</p>
+          <div class="rc-checklist">
+            <div class="rc-check">✓ Semantic HTML</div>
+            <div class="rc-check">✓ Fast load times</div>
+            <div class="rc-check">✓ Meta structure</div>
+            <div class="rc-check">✓ Mobile friendly</div>
+          </div>
+        </div>
+
+        <div class="result-card reveal-scale" style="--delay:0.08s">
+          <div class="rc-top">
+            <span class="rc-icon">🔒</span>
+            <span class="rc-tag">Security</span>
+          </div>
+          <div class="rc-title">Safe &amp; Secure</div>
+          <p class="rc-desc">SSL, Cloudflare protection, and secure code — your site and your customers' data are protected.</p>
+          <div class="rc-badges">
+            <span class="rc-badge">SSL</span>
+            <span class="rc-badge">Cloudflare</span>
+            <span class="rc-badge">HTTPS</span>
+          </div>
+        </div>
+
+        <div class="result-card reveal-scale" style="--delay:0.16s">
+          <div class="rc-top">
+            <span class="rc-icon">✏️</span>
+            <span class="rc-tag">Maintainability</span>
+          </div>
+          <div class="rc-title">Easy to Edit</div>
+          <p class="rc-desc">Clean, well-structured code means updates are simple — change text, images, or prices with ease.</p>
+          <div class="rc-checklist">
+            <div class="rc-check">✓ Clean code</div>
+            <div class="rc-check">✓ Easy content edits</div>
+            <div class="rc-check">✓ Simple updates</div>
+            <div class="rc-check">✓ Well organised</div>
+          </div>
+        </div>
+
+        <div class="result-card reveal-scale" style="--delay:0.24s">
+          <div class="rc-top">
+            <span class="rc-icon">💬</span>
+            <span class="rc-tag">Support</span>
+          </div>
+          <div class="rc-title">Always Available</div>
+          <p class="rc-desc">Got a concern mid-project or after launch? I'm one message away and ready to help.</p>
+          <div class="rc-live">
+            <span class="rc-live-dot"></span>
+            Ready to hear your concerns
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
+  <section class="projects section" id="projects">
+    <div class="glow glow-4"></div>
+    <div class="container">
+      <div class="section-label reveal">My Work</div>
+      <h2 class="section-heading reveal">Projects I've<br /><em>Brought to Life</em></h2>
+
+      <div class="projects-grid">
+        <!-- Featured project -->
+        <div class="project-card featured magnetic reveal">
+          <div class="project-image">
+            <img
+              src="cbc-preview.png"
+              alt="Chengalpattu Business Connect screenshot"
+              class="project-screenshot"
+            />
+            <div class="project-overlay">
+              <a href="https://www.chengalpattubusinessconnect.com" target="_blank" class="project-link-btn">View Live ↗</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tag-row">
+              <div class="project-tag flagship">🚀 Flagship Project</div>
+              <div class="project-tag-badges">
+                <span class="project-badge">Full-Stack</span>
+                <span class="project-badge">Production</span>
+              </div>
+            </div>
+            <h3 class="project-title">Chengalpattu Business Connect</h3>
+            <p class="project-desc">
+              A full-stack LinkedIn-style networking platform built from scratch — real-time
+              direct messaging, community groups, admin dashboard, WhatsApp &amp; email
+              integrations, Cloudinary uploads, and AWS EC2 deployment with Cloudflare.
+            </p>
+            <div class="project-tech">
+              <span>Node.js</span><span>PostgreSQL</span><span>AWS EC2</span><span>Cloudflare</span><span>WhatsApp API</span>
+            </div>
+            <a href="https://www.chengalpattubusinessconnect.com" target="_blank" class="project-cta">
+              Visit Website ↗
+            </a>
+          </div>
+        </div>
+
+        <!-- Umamageshwari Agency -->
+        <div class="project-card magnetic reveal" style="--delay: 0.1s">
+          <div class="project-image small">
+            <img
+              src="agency-preview.png"
+              alt="Umamageshwari Agency screenshot"
+              class="project-screenshot"
+            />
+            <div class="project-overlay">
+              <a href="https://umamageshwari-agency.pages.dev/" target="_blank" class="project-link-btn">View Live ↗</a>
+            </div>
+          </div>
+          <div class="project-info">
+            <div class="project-tag-row">
+              <div class="project-tag client">🤝 Client Project</div>
+            </div>
+            <h3 class="project-title">Umamageshwari Agency</h3>
+            <p class="project-desc">Business website built for a client — Tamil Nadu-based mobile accessories wholesaler with 23+ years in business. Bilingual (English &amp; Tamil), warm brand identity, deployed on Cloudflare Pages.</p>
+            <div class="project-tech"><span>HTML / CSS</span><span>JavaScript</span><span>Cloudflare Pages</span></div>
+            <a href="https://umamageshwari-agency.pages.dev/" target="_blank" class="project-cta">Visit Website ↗</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════════════════════════ CONTACT ═══════════════════════════ -->
+  <section class="contact section" id="contact">
+    <div class="glow glow-5"></div>
+    <div class="container">
+      <div class="contact-card reveal">
+
+        <!-- Left: info + booking -->
+        <div class="contact-left">
+          <div class="section-label">Get In Touch</div>
+          <h2 class="section-heading">Let's Build<br /><em>Your Vision</em></h2>
+          <p class="contact-sub">
+            Ready to launch? Drop me a message or book a project directly — I'll get back to you within <strong>12–16 hours</strong>.
+          </p>
+
+          <div class="contact-links">
+            <a href="mailto:sssuriya287@gmail.com" class="contact-link magnetic">
+              <div class="contact-link-icon">✉</div>
+              <div>
+                <div class="contact-link-label">Email</div>
+                <div class="contact-link-val">sssuriya287@gmail.com</div>
+              </div>
+            </a>
+            <a href="https://www.linkedin.com/in/suriya-senthil/" target="_blank" class="contact-link magnetic">
+              <div class="contact-link-icon">in</div>
+              <div>
+                <div class="contact-link-label">LinkedIn</div>
+                <div class="contact-link-val">linkedin.com/in/suriya-senthil</div>
+              </div>
+            </a>
+            <a href="https://www.instagram.com/_sur.iya?igsh=eHNwOXd5azV2YTl3" target="_blank" class="contact-link magnetic">
+              <div class="contact-link-icon contact-link-icon--ig">ig</div>
+              <div>
+                <div class="contact-link-label">Instagram</div>
+                <div class="contact-link-val">instagram.com/_sur.iya</div>
+              </div>
+            </a>
+          </div>
+
+          <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-primary book-project-cta">
+            📋 Book a Project ↗
+          </a>
+          <p class="book-response-note">⚡ Quick response within 12–16 hours</p>
+        </div>
+
+        <!-- Right: code animation -->
+        <div class="contact-right">
+          <div class="code-terminal">
+            <div class="terminal-bar">
+              <div class="terminal-dots">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="terminal-filename">vision.html</div>
+              <div class="terminal-status">● live</div>
+            </div>
+            <!-- Screen 1: code editor -->
+            <div class="terminal-screen" id="terminalCode">
+              <div class="terminal-lines" id="terminalLines"></div>
+              <span class="terminal-cursor" id="terminalCursor"></span>
+            </div>
+            <!-- Screen 2: deploy log -->
+            <div class="terminal-screen terminal-deploy-screen" id="terminalDeploy">
+              <div id="deployLines"></div>
+            </div>
+            <!-- Screen 3: live browser preview -->
+            <div class="terminal-screen terminal-browser-screen" id="terminalBrowser">
+              <div class="mini-browser">
+                <div class="mini-browser-bar">
+                  <div class="mini-browser-dots"><span></span><span></span><span></span></div>
+                  <div class="mini-browser-url">🔒 your-vision-to-life.com</div>
+                </div>
+                <div class="mini-browser-body">
+                  <div class="mini-site-nav">
+                    <div class="mini-nav-logo"></div>
+                    <div class="mini-nav-links"><span></span><span></span><span></span></div>
+                  </div>
+                  <div class="mini-site-hero">
+                    <div class="mini-hero-badge">● Available for Work</div>
+                    <div class="mini-hero-title">Your Vision.<br>Built &amp; Live.</div>
+                    <div class="mini-hero-sub">Fast. Beautiful. Real.</div>
+                    <div class="mini-hero-cta">Book a Project ↗</div>
+                  </div>
+                  <div class="mini-site-cards">
+                    <div class="mini-s-card"></div>
+                    <div class="mini-s-card"></div>
+                    <div class="mini-s-card"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="terminal-quote-block">
+            <p class="terminal-quote-text">"Your vision deserves more than a template — let's build something <em>real.</em>"</p>
+            <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-primary">🚀 Start Your Project</a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-logo">Suriya.</div>
+      <p class="footer-copy">© 2026 Suriya. Crafted with care.</p>
+      <div class="footer-links">
+        <a href="#hero">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#contact">Contact</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
