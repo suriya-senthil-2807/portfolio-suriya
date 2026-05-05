@@ -844,7 +844,7 @@ ul { list-style: none; }
 /* ══════════════════════════════════════════════════════════
    PROJECTS
 ══════════════════════════════════════════════════════════ */
-.projects { background: var(--cream); }
+.projects { background: var(--cream-2); }
 .projects-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 1.5rem; align-items: start; }
 
 .project-card {
@@ -1407,6 +1407,255 @@ ul { list-style: none; }
 .mobile-cta { margin-top: 1.25rem; text-align: center; justify-content: center; }
 
 /* ══════════════════════════════════════════════════════════
+   REVIEWS
+══════════════════════════════════════════════════════════ */
+.reviews { background: var(--cream); padding-bottom: 2.5rem; }
+.reviews + .projects { padding-top: 2.5rem; }
+
+.reviews-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.75rem;
+  margin-top: 3rem;
+}
+
+.review-card {
+  position: relative;
+  background: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 2rem 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+  box-shadow: var(--shadow-sm);
+  transition: box-shadow 0.3s, border-color 0.3s;
+  overflow: hidden;
+}
+
+.review-card::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: radial-gradient(circle at var(--gx,50%) var(--gy,50%), rgba(26,86,219,0.07) 0%, transparent 65%);
+  opacity: 0;
+  transition: opacity 0.3s;
+  pointer-events: none;
+}
+
+.review-card:hover {
+  border-color: var(--border-blue);
+  box-shadow: var(--shadow-blue);
+  animation: hoverFloat 2.2s ease-in-out infinite;
+  transition: none;
+}
+
+.review-card:hover::after { opacity: 1; }
+
+/* Opening quote mark */
+.review-card::before {
+  content: '"';
+  position: absolute;
+  top: -0.5rem;
+  left: 1.25rem;
+  font-size: 5rem;
+  font-family: var(--font-serif);
+  color: var(--blue);
+  opacity: 0.08;
+  line-height: 1;
+  pointer-events: none;
+}
+
+.review-stars {
+  font-size: 1.05rem;
+  color: #F59E0B;
+  letter-spacing: 2px;
+}
+
+.review-text {
+  font-size: 0.95rem;
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+  font-style: italic;
+}
+
+.review-author {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--cream-dark);
+}
+
+.review-avatar {
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--blue) 0%, var(--blue-light) 100%);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+
+.review-author-info { display: flex; flex-direction: column; }
+
+.review-name {
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.reviews-top {
+  display: flex;
+  justify-content: center;
+  margin-top: 2rem;
+}
+
+.reviews-write-btn {
+  font-size: 0.92rem;
+  padding: 0.65rem 1.5rem;
+}
+
+/* ── Review submission form ── */
+.review-form-wrap {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.5s cubic-bezier(0.22,1,0.36,1), opacity 0.35s;
+  opacity: 0;
+}
+
+.review-form-wrap.rf-open {
+  max-height: 600px;
+  opacity: 1;
+}
+
+.review-form {
+  background: var(--white);
+  border: 1px solid var(--border-blue);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  margin-top: 1.75rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  box-shadow: var(--shadow-blue);
+}
+
+.rf-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.rf-label {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--navy);
+  letter-spacing: 0.03em;
+}
+
+.rf-req { color: var(--blue); }
+
+.rf-input {
+  background: var(--cream);
+  border: 1.5px solid var(--cream-dark);
+  border-radius: var(--radius-sm);
+  padding: 0.7rem 0.9rem;
+  font-size: 0.9rem;
+  font-family: var(--font-sans);
+  color: var(--navy);
+  outline: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+.rf-input:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px var(--blue-pale);
+}
+
+.rf-textarea {
+  resize: vertical;
+  min-height: 100px;
+}
+
+/* Interactive star rating */
+.rf-stars {
+  display: flex;
+  gap: 0.25rem;
+  font-size: 1.8rem;
+  cursor: pointer;
+  user-select: none;
+  width: fit-content;
+}
+
+.rf-stars span {
+  color: var(--cream-dark);
+  transition: color 0.15s, transform 0.15s;
+}
+
+.rf-stars span.active,
+.rf-stars span.hover { color: #F59E0B; }
+
+.rf-stars span:hover { transform: scale(1.2); }
+
+.rf-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.rf-note {
+  font-size: 0.8rem;
+  color: var(--muted-light);
+}
+
+/* ── Empty state ── */
+.reviews-empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 3.5rem 1rem;
+  text-align: center;
+}
+
+.re-icon { font-size: 2.5rem; }
+
+.re-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy);
+}
+
+.re-sub {
+  font-size: 0.9rem;
+  color: var(--muted);
+  max-width: 360px;
+}
+
+.reviews-cta {
+  text-align: center;
+  margin-top: 3rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1rem;
+}
+
+.reviews-cta-text {
+  font-size: 1.05rem;
+  color: var(--muted);
+}
+
+/* ══════════════════════════════════════════════════════════
    RESPONSIVE
 ══════════════════════════════════════════════════════════ */
 @media (max-width:1024px) {
@@ -1414,6 +1663,7 @@ ul { list-style: none; }
   .services-grid { grid-template-columns: repeat(2,1fr); }
   .projects-grid { grid-template-columns: 1fr 1fr; }
   .project-card.featured { grid-column: auto; }
+  .reviews-grid  { grid-template-columns: 1fr 1fr; }
 }
 
 @media (max-width:768px) {
@@ -1451,6 +1701,10 @@ ul { list-style: none; }
   .about-panels .skill-icon { font-size: 1.5rem; }
   .about-footer     { grid-template-columns: 1fr; gap: 1.75rem; }
   .about-header     { margin-bottom: 1.5rem; }
+
+  /* Reviews */
+  .reviews-grid { grid-template-columns: 1fr; }
+  .rf-footer { flex-direction: column; align-items: flex-start; }
 
   /* Services */
   .services-offer-grid { grid-template-columns: 1fr; gap: 1.5rem; }

@@ -20,6 +20,7 @@
         <li><a href="#about" class="nav-link">About</a></li>
         <li><a href="#services" class="nav-link">Services</a></li>
         <li><a href="#results"  class="nav-link">Results</a></li>
+        <li><a href="#reviews"  class="nav-link">Reviews</a></li>
         <li><a href="#projects" class="nav-link">Projects</a></li>
         <li><a href="#contact" class="nav-link">Contact</a></li>
       </ul>
@@ -37,6 +38,7 @@
       <li><a href="#about"    class="mobile-link">About</a></li>
       <li><a href="#services" class="mobile-link">Services</a></li>
       <li><a href="#results"  class="mobile-link">Results</a></li>
+      <li><a href="#reviews"  class="mobile-link">Reviews</a></li>
       <li><a href="#projects" class="mobile-link">Projects</a></li>
       <li><a href="#contact"  class="mobile-link">Contact</a></li>
     </ul>
@@ -265,7 +267,7 @@
           </ul>
           <div class="soc-price-note">Pricing based on pages &amp; features</div>
           <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-ghost soc-btn">Book a Call ↗</a>
-          <p class="soc-response-note">⚡ I'll reach out within 12–16 hours</p>
+          <p class="soc-response-note">⚡ I'll reach out within 6–8 hours</p>
         </div>
 
         <!-- Custom Website (featured) -->
@@ -282,7 +284,7 @@
           </ul>
           <div class="soc-price-note">Pricing based on pages &amp; features</div>
           <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-primary soc-btn">Book a Call ↗</a>
-          <p class="soc-response-note soc-response-note--light">⚡ I'll reach out within 12–16 hours</p>
+          <p class="soc-response-note soc-response-note--light">⚡ I'll reach out within 6–8 hours</p>
         </div>
 
       </div>
@@ -416,6 +418,60 @@
     </div>
   </section>
 
+  <!-- ═══════════════════════════ REVIEWS ════════════════════════════ -->
+  <section class="reviews section" id="reviews">
+    <div class="container">
+      <div class="section-label reveal">Reviews</div>
+      <h2 class="section-heading centered reveal">What Clients<br /><em>Are Saying</em></h2>
+      <p class="section-sub reveal">Real feedback from real clients. Worked with me? Share your experience below.</p>
+
+      <!-- Write a review toggle -->
+      <div class="reviews-top reveal">
+        <button class="btn-ghost reviews-write-btn" id="reviewToggleBtn">✏️ Write a Review</button>
+      </div>
+
+      <!-- Review submission form -->
+      <div class="review-form-wrap" id="reviewFormWrap">
+        <form class="review-form" id="reviewForm" novalidate>
+          <div class="rf-field">
+            <label class="rf-label">Your Name <span class="rf-req">*</span></label>
+            <input type="text" class="rf-input" name="name" placeholder="John Doe" required />
+          </div>
+          <div class="rf-field">
+            <label class="rf-label">Rating <span class="rf-req">*</span></label>
+            <div class="rf-stars" id="rfStars">
+              <span data-val="1">★</span>
+              <span data-val="2">★</span>
+              <span data-val="3">★</span>
+              <span data-val="4">★</span>
+              <span data-val="5">★</span>
+            </div>
+            <input type="hidden" name="rating" id="rfRatingVal" value="5" />
+          </div>
+          <div class="rf-field">
+            <label class="rf-label">Your Review <span class="rf-req">*</span></label>
+            <textarea class="rf-input rf-textarea" name="text" placeholder="Share your experience working with Suriya..." required></textarea>
+          </div>
+          <div class="rf-footer">
+            <p class="rf-note">⏳ Reviews appear after a quick approval check.</p>
+            <button type="submit" class="btn-primary" id="rfSubmitBtn">Submit Review</button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Reviews loaded by JS -->
+      <div class="reviews-grid" id="reviewsGrid" style="display:none"></div>
+
+      <!-- Empty state -->
+      <div class="reviews-empty" id="reviewsEmpty">
+        <div class="re-icon">⭐</div>
+        <p class="re-title">No reviews yet — be the first!</p>
+        <p class="re-sub">Worked with Suriya? Click "Write a Review" above and share your experience.</p>
+      </div>
+
+    </div>
+  </section>
+
   <!-- ═══════════════════════════ PROJECTS ═══════════════════════════ -->
   <section class="projects section" id="projects">
     <div class="glow glow-4"></div>
@@ -496,7 +552,7 @@
           <div class="section-label">Get In Touch</div>
           <h2 class="section-heading">Let's Build<br /><em>Your Vision</em></h2>
           <p class="contact-sub">
-            Ready to launch? Drop me a message or book a project directly — I'll get back to you within <strong>12–16 hours</strong>.
+            Ready to launch? Drop me a message or book a project directly — I'll get back to you within <strong>6–8 hours</strong>.
           </p>
 
           <div class="contact-links">
@@ -526,7 +582,7 @@
           <a href="https://forms.gle/376RmCuhqf1bkrkL8" target="_blank" class="btn-primary book-project-cta">
             📋 Book a Project ↗
           </a>
-          <p class="book-response-note">⚡ Quick response within 12–16 hours</p>
+          <p class="book-response-note">⚡ Quick response within 6–8 hours</p>
         </div>
 
         <!-- Right: code animation -->

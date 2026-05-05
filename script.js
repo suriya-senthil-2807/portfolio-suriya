@@ -281,6 +281,152 @@ $$('a[href^="#"]').forEach(a => {
 
 
 
+// ── Reviews — fetch, render, and submit ──────────────────────
+(function initReviews() {
+  /* ----------------------------------------------------------------
+     Paste your Google Apps Script Web App URL here after setup.
+     See setup instructions in the README or deployment guide.
+  ---------------------------------------------------------------- */
+  const GAS_URL = 'https://script.google.com/macros/s/AKfycby1HxmmMLCLQTDJaPTH2ugTm1kBO86j0p7bufnJqsTD9DfQcG_dDDrpv0p0EQKek9yHng/exec';
+
+  const grid       = document.getElementById('reviewsGrid');
+  const emptyState = document.getElementById('reviewsEmpty');
+  const toggleBtn  = document.getElementById('reviewToggleBtn');
+  const formWrap   = document.getElementById('reviewFormWrap');
+  const form       = document.getElementById('reviewForm');
+  const submitBtn  = document.getElementById('rfSubmitBtn');
+  const starsEl    = document.getElementById('rfStars');
+  const ratingInput= document.getElementById('rfRatingVal');
+
+  if (!grid) return;
+
+  // ── Toggle form open/close ──
+  toggleBtn && toggleBtn.addEventListener('click', () => {
+    const open = formWrap.classList.toggle('rf-open');
+    toggleBtn.textContent = open ? '✕ Close' : '✏️ Write a Review';
+    if (open) formWrap.querySelector('input').focus();
+  });
+
+  // ── Interactive star rating ──
+  let currentRating = 5;
+  function setStars(val) {
+    currentRating = val;
+    ratingInput.value = val;
+    [...starsEl.querySelectorAll('span')].forEach(s =>
+      s.classList.toggle('active', +s.dataset.val <= val)
+    );
+  }
+  if (starsEl) {
+    const stars = [...starsEl.querySelectorAll('span')];
+    setStars(5);
+    stars.forEach(s => {
+      s.addEventListener('click', () => setStars(+s.dataset.val));
+      s.addEventListener('mouseenter', () =>
+        stars.forEach(st => st.classList.toggle('hover', +st.dataset.val <= +s.dataset.val))
+      );
+      s.addEventListener('mouseleave', () =>
+        stars.forEach(st => st.classList.remove('hover'))
+      );
+    });
+  }
+
+  // ── Sanitise user text to prevent XSS ──
+  function esc(s) {
+    return String(s)
+      .replace(/&/g,'&amp;').replace(/</g,'&lt;')
+      .replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  }
+
+  // ── Attach panel glow to dynamically created cards ──
+  function attachGlow(cards) {
+    cards.forEach(panel => {
+      panel.addEventListener('mousemove', e => {
+        const r = panel.getBoundingClientRect();
+        panel.style.setProperty('--gx', ((e.clientX - r.left) / r.width  * 100) + '%');
+        panel.style.setProperty('--gy', ((e.clientY - r.top)  / r.height * 100) + '%');
+      });
+      panel.addEventListener('mouseleave', () => {
+        panel.style.setProperty('--gx', '50%');
+        panel.style.setProperty('--gy', '50%');
+      });
+    });
+  }
+
+  // ── Render fetched reviews ──
+  function renderReviews(reviews) {
+    if (!reviews.length) {
+      grid.style.display = 'none';
+      emptyState.style.display = 'flex';
+      return;
+    }
+    emptyState.style.display = 'none';
+    grid.style.display = 'grid';
+    grid.innerHTML = reviews.map((r, i) => {
+      const stars  = Math.min(5, Math.max(1, +r.rating || 5));
+      const filled = '★'.repeat(stars);
+      const empty  = '☆'.repeat(5 - stars);
+      const avatar = esc(r.name).charAt(0).toUpperCase();
+      return `
+        <div class="review-card" style="--delay:${i * 0.1}s">
+          <div class="review-stars">${filled}<span style="opacity:.3">${empty}</span></div>
+          <p class="review-text">"${esc(r.text)}"</p>
+          <div class="review-author">
+            <div class="review-avatar">${avatar}</div>
+            <div class="review-author-info">
+              <div class="review-name">${esc(r.name)}</div>
+            </div>
+          </div>
+        </div>`;
+    }).join('');
+    attachGlow([...grid.querySelectorAll('.review-card')]);
+  }
+
+  // ── Fetch reviews from Google Apps Script ──
+  if (GAS_URL && GAS_URL !== 'YOUR_GAS_URL_HERE') {
+    fetch(GAS_URL)
+      .then(res => res.json())
+      .then(renderReviews)
+      .catch(() => renderReviews([]));
+  } else {
+    renderReviews([]);
+  }
+
+  // ── Submit review ──
+  form && form.addEventListener('submit', async e => {
+    e.preventDefault();
+    if (!form.name.value.trim() || !form.text.value.trim()) return;
+    const orig = submitBtn.textContent;
+    submitBtn.textContent = 'Submitting…';
+    submitBtn.disabled = true;
+
+    try {
+      if (!GAS_URL || GAS_URL === 'YOUR_GAS_URL_HERE') throw new Error('not configured');
+      const fd = new FormData(form);
+      await fetch(GAS_URL, { method: 'POST', body: fd, mode: 'no-cors' });
+      submitBtn.textContent = 'Submitted ✓';
+      submitBtn.style.background = '#16a34a';
+      form.reset();
+      setStars(5);
+      setTimeout(() => {
+        submitBtn.textContent = orig;
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+        formWrap.classList.remove('rf-open');
+        toggleBtn.textContent = '✏️ Write a Review';
+      }, 3500);
+    } catch {
+      submitBtn.textContent = 'Failed — try again';
+      submitBtn.style.background = '#dc2626';
+      setTimeout(() => {
+        submitBtn.textContent = orig;
+        submitBtn.style.background = '';
+        submitBtn.disabled = false;
+      }, 3500);
+    }
+  });
+})();
+
+
 // ── Contact form submit (Formspree) ──────────────────────────
 (function initForm() {
   const form = $('#contactForm');
